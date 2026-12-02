@@ -1,19 +1,22 @@
 {
+  "id": "/central-que-comer/abasto/catalogo/",
   "name": "Red de Abasto | Catálogo",
   "short_name": "Catálogo",
-  "description": "Higiene, limpieza y cuidado personal",
-  "start_url": "./abasto/?view=catalog",
-  "scope": "./",
+  "start_url": "./abasto/catalogo/",
+  "scope": "./abasto/catalogo/",
   "display": "standalone",
   "background_color": "#f4f8f7",
   "theme_color": "#086c68",
   "icons": [
     {
-      "src": "abasto/logo.svg?v=2",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "src": "abasto/catalogo/icon-192-v3.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "abasto/catalogo/icon-512-v3.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
-  ],
-  "id": "./abasto/?view=catalog"
+  ]
 }

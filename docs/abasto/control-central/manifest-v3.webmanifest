@@ -1,0 +1,24 @@
+{
+  "id": "/central-que-comer/abasto/control-central/",
+  "name": "Red de Abasto | Control central",
+  "short_name": "Control central",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f8f7",
+  "theme_color": "#624682",
+  "icons": [
+    {
+      "src": "icon-192-v3.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-v3.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

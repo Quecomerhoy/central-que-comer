@@ -1,1 +1,1 @@
-self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('que-comer-central-'))await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('que-comer-central-')||k.startsWith('red-abasto-'))await caches.delete(k);await self.clients.claim()})()));
