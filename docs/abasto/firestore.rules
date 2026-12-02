@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function verified() { return request.auth != null && request.auth.token.email_verified == true; }
+  function me() { return request.auth.uid; }
+  function str(v,n) { return v is string && v.size() <= n; }
+  match /abasto_businesses/{uid} {
+   allow read: if verified();
+   allow create, update: if verified() && uid == me() &&
+     request.resource.data.keys().hasOnly(['name','city','type','contact','description']) &&
+     str(request.resource.data.name,100) && request.resource.data.name.size()>0 &&
+     str(request.resource.data.city,100) && str(request.resource.data.type,40) &&
+     str(request.resource.data.contact,150) && str(request.resource.data.description,600);
+  }
+  match /abasto_products/{pid} {
+   function valid() { let d=request.resource.data; return
+     d.keys().hasOnly(['owner','name','brand','sku','category','presentation','unit','price','min','stock','description','photo','active']) &&
+     d.owner==me() && exists(/databases/$(database)/documents/abasto_businesses/$(me())) &&
+     str(d.name,120) && d.name.size()>0 && str(d.brand,80) && str(d.sku,64) &&
+     str(d.category,100) && str(d.presentation,100) && str(d.unit,30) &&
+     d.price is number && d.price>0 && d.min is int && d.min>0 && d.stock is int && d.stock>=0 &&
+     str(d.description,600) && str(d.photo,500) && d.active is bool; }
+   allow read: if verified();
+   allow create: if verified() && valid();
+   allow update: if verified() && resource.data.owner==me() && valid();
+  }
+  match /abasto_quotes/{qid} {
+   function party() { return resource.data.buyer==me() || resource.data.seller==me(); }
+   allow read: if verified() && party();
+   allow create: if verified() && request.resource.data.keys().hasOnly(['buyer','seller','items','notes','total','status','createdAt']) &&
+     request.resource.data.buyer==me() && request.resource.data.seller!=me() &&
+     exists(/databases/$(database)/documents/abasto_businesses/$(me())) &&
+     exists(/databases/$(database)/documents/abasto_businesses/$(request.resource.data.seller)) &&
+     request.resource.data.status=='pending' && request.resource.data.items is list &&
+     request.resource.data.items.size()>0 && request.resource.data.items.size()<=100 &&
+     request.resource.data.total is number && request.resource.data.total>=0 &&
+     request.resource.data.createdAt is int && str(request.resource.data.notes,600);
+   allow update: if verified() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) &&
+    ((resource.data.seller==me() && resource.data.status=='pending' && request.resource.data.status in ['accepted','rejected']) ||
+     (resource.data.buyer==me() && resource.data.status=='pending' && request.resource.data.status=='cancelled') ||
+     (resource.data.seller==me() && resource.data.status=='accepted' && request.resource.data.status=='delivered'));
+  }
+ }
+}
