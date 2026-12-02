@@ -1,7 +1,7 @@
 {
   "id": "/central-que-comer/abasto/negocio/",
-  "name": "Red de Abasto | Negocio",
-  "short_name": "Negocio",
+  "name": "Red de Abasto | Mi negocio",
+  "short_name": "Mi negocio",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
