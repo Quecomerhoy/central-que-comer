@@ -3,6 +3,7 @@ service cloud.firestore {
  match /databases/{database}/documents {
   function verified() { return request.auth != null && request.auth.token.email_verified == true; }
   function me() { return request.auth.uid; }
+  function admin() { return verified() && request.auth.token.abastoAdmin == true; }
   function str(v,n) { return v is string && v.size() <= n; }
   match /abasto_businesses/{uid} {
    allow read: if verified();
@@ -22,7 +23,7 @@ service cloud.firestore {
      str(d.description,600) && str(d.photo,500) && d.active is bool; }
    allow read: if verified();
    allow create: if verified() && valid();
-   allow update: if verified() && resource.data.owner==me() && valid();
+   allow update: if (verified() && resource.data.owner==me() && valid()) || (admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active']) && request.resource.data.active is bool);
   }
   match /abasto_quotes/{qid} {
    function party() { return resource.data.buyer==me() || resource.data.seller==me(); }

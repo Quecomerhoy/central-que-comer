@@ -1,24 +1,18 @@
 {
-  "name": "Qué Comer - Control",
-  "short_name": "Qué Comer Control",
-  "description": "Control central de Qué Comer",
-  "start_url": "./control-sistema-que-comer.html",
+  "name": "Red de Abasto | Mayoreo entre negocios",
+  "short_name": "Red de Abasto",
+  "description": "Higiene, limpieza y cuidado personal",
+  "start_url": "./abasto/?view=admin",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f3f5f7",
-  "theme_color": "#101828",
+  "background_color": "#f4f8f7",
+  "theme_color": "#086c68",
   "icons": [
     {
-      "src": "assets/que-comer-icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
+      "src": "abasto/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
-    },
-    {
-      "src": "assets/que-comer-icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
     }
   ]
 }
