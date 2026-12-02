@@ -1,6 +1,6 @@
 {
-  "name": "Red de Abasto | Mayoreo entre negocios",
-  "short_name": "Red de Abasto",
+  "name": "Red de Abasto | Catálogo",
+  "short_name": "Catálogo",
   "description": "Higiene, limpieza y cuidado personal",
   "start_url": "./",
   "scope": "../",
@@ -9,10 +9,11 @@
   "theme_color": "#086c68",
   "icons": [
     {
-      "src": "logo.svg",
+      "src": "logo.svg?v=2",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     }
-  ]
+  ],
+  "id": "./"
 }
